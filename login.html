@@ -1,0 +1,11 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><title>Кіру — AgroCycle</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="login-wrap"><form class="login" method="post">
+<h1>Agro<span style="color:var(--brand)">Cycle</span></h1>
+<p class="sub">Органикалық қалдықтарды ұтымды пайдалануға арналған цифрлық платформа</p>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+<input name="username" placeholder="Логин" autofocus required><input name="password" type="password" placeholder="Құпиясөз" required>
+<button class="btn">Кіру</button>
+<p style="text-align:center;margin:12px 0 0"><a href="{{ url_for('auth.register') }}">Ұйымды тіркеу →</a></p>
+<div class="hint">Демо: <b>dastarkhan / rest123</b> (кафе), <b>bereke / farm123</b> (фермер), <b>ilebiogaz / farm123</b> (биогаз), <b>admin / admin123</b></div>
+</form></div></body></html>

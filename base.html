@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} — AgroCycle</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="layout">
+<nav class="side">
+  <div class="logo"><b>Agro<span style="color:#68d391">Cycle</span></b><small>Тамақтану кәсіпорындары мен фермерлерді байланыстыратын органикалық қалдықтар платформасы</small></div>
+  {% set ep = request.endpoint or '' %}
+  <a href="{{ url_for('views.dashboard') }}" class="{{ 'active' if ep=='views.dashboard' }}">🏠 Басты бет</a>
+  <a href="{{ url_for('views.lots') }}" class="{{ 'active' if ep in ('views.lots','views.lot_detail') }}">🥕 Қалдық лоттары</a>
+  {% if g.user and g.user.role=='restaurant' %}<a href="{{ url_for('views.lot_new') }}" class="{{ 'active' if ep=='views.lot_new' }}">➕ Лот жариялау</a>{% endif %}
+  <a href="{{ url_for('views.orders_page') }}" class="{{ 'active' if ep=='views.orders_page' }}">🚚 Тапсырыстар</a>
+  <a href="{{ url_for('views.organizations', kind='farm') }}" class="{{ 'active' if ep in ('views.organizations','views.org_detail') }}">🌾 Серіктестер</a>
+  <a href="{{ url_for('views.map_page') }}" class="{{ 'active' if ep=='views.map_page' }}">🗺 Карта</a>
+  <a href="{{ url_for('views.analytics') }}" class="{{ 'active' if ep=='views.analytics' }}">📈 Экологиялық әсер</a>
+  <a href="{{ url_for('views.rules_page') }}" class="{{ 'active' if ep=='views.rules_page' }}">📋 Санитарлық ережелер</a>
+  {% if g.org %}<a href="{{ url_for('views.notifications') }}" class="{{ 'active' if ep=='views.notifications' }}">🔔 Хабарламалар{% if g.unread %} <span class="badge b-rejected">{{ g.unread }}</span>{% endif %}</a>{% endif %}
+  {% if g.user and g.user.role=='admin' %}<a href="{{ url_for('views.audit_page') }}" class="{{ 'active' if ep=='views.audit_page' }}">📜 Аудит журналы</a>{% endif %}
+  {% if g.user %}<div class="user"><b>{{ g.org.name if g.org else g.user.full_name }}</b>{{ ROLE_NAMES[g.user.role] }}<br>
+  <a href="{{ url_for('views.profile') }}">Профиль</a> · <a href="{{ url_for('auth.logout') }}">Шығу</a></div>{% endif %}
+</nav>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main></div></body></html>

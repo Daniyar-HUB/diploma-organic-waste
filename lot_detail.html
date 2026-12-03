@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}Лот #{{ lot.id }}{% endblock %}
+{% block content %}
+<h1>{{ waste_name(lot.waste_type) }} — {{ lot.weight_kg|kg }}</h1>
+<p class="sub">Лот #{{ lot.id }} · {{ lot.rest_name }} · {{ lot.district }}, {{ lot.address }} · <span class="badge b-{{ lot.status }}">{{ LOT_STATUS[lot.status] }}</span></p>
+<div class="grid2">
+<div class="panel"><h2>Мәліметтер</h2><table>
+<tr><td>Бағасы</td><td>{{ 'Тегін' if not lot.price_per_kg else (lot.price_per_kg|round|int ~ ' ₸/кг') }}</td></tr>
+<tr><td>Қолжетімді</td><td class="mono">{{ lot.available_from|dt }} — {{ lot.expires_at|dt }}</td></tr>
+<tr><td>Сипаттамасы</td><td>{{ lot.description or '—' }}</td></tr>
+<tr><td>Рұқсат етілген бағыттар</td><td>{% for u in rule[1]|sort %}<span class="tag">{{ USES[u] }}</span>{% endfor %}</td></tr>
+<tr><td>Телефон</td><td>{{ lot.phone }}</td></tr></table>
+<div class="notice">⚠ {{ rule[3] }}</div>
+{% if is_owner and lot.status=='open' %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn gray" name="action" value="cancel_lot">Лотты жою</button></form>{% endif %}
+</div>
+{% if g.user.role == 'farmer' %}
+<div class="panel"><h2>Өтінім беру</h2>
+{% if my_fit and lot.status=='open' %}
+<p>Сәйкестік ұпайы: <span class="score">{{ (my_fit.score*100)|round|int }}</span>/100 · қашықтық {{ my_fit.distance_km }} км · бос қуат {{ my_fit.free_kg }} кг</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="request">
+<div class="row"><label>Пайдалану бағыты<select name="use_type">{% for u in my_fit.uses %}<option value="{{ u }}">{{ USES[u] }}</option>{% endfor %}</select></label></div><br>
+<label>Түсініктеме<textarea name="comment" rows="2"></textarea></label><br><br><button class="btn">Өтінім жіберу</button></form>
+{% else %}<div class="notice">Бұл лот сіздің шаруашылығыңызға сәйкес келмейді немесе қолжетімсіз (қалдық түрі, санитарлық ереже, радиус не апталық қуат).</div>{% endif %}
+</div>
+{% else %}
+<div class="panel"><h2>Ұсынылған фермерлер (рейтинг бойынша)</h2>
+<table><tr><th>Ұпай</th><th>Шаруашылық</th><th>Қашықтық</th><th>Бос қуат</th><th>Рейтинг</th><th>Бағыт</th></tr>
+{% for r in recs %}<tr><td class="score">{{ (r.score*100)|round|int }}</td><td><a href="{{ url_for('views.org_detail', org_id=r.farm.id) }}">{{ r.farm.name }}</a><br><small>{{ FARM_KINDS[r.farm.farm_kind][0] }}</small></td>
+<td>{{ r.distance_km }} км</td><td>{{ r.free_kg }} кг</td><td>{{ r.rating or '—' }}</td><td>{% for u in r.uses %}<span class="tag">{{ USES[u] }}</span>{% endfor %}</td></tr>
+{% else %}<tr><td colspan="6">Сәйкес шаруашылық табылмады</td></tr>{% endfor %}</table>
+<p class="hint">Ұпай = 0.45·қашықтық + 0.25·қуат + 0.20·шұғылдық + 0.10·рейтинг</p></div>
+{% endif %}
+</div>
+{% if lot_orders %}<div class="panel"><h2>Келіп түскен өтінімдер</h2><table><tr><th>№</th><th>Фермер</th><th>Бағыт</th><th>Ұпай</th><th>Күйі</th><th></th></tr>
+{% for o in lot_orders %}<tr><td>{{ o.id }}</td><td>{{ o.farm_name }}</td><td>{{ USES[o.use_type] }}</td><td class="score">{{ ((o.score or 0)*100)|round|int }}</td><td><span class="badge b-{{ o.status }}">{{ STATUS_NAMES[o.status] }}</span></td>
+<td><a href="{{ url_for('views.orders_page') }}">Басқару →</a></td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

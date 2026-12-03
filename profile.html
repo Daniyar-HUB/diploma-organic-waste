@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Профиль{% endblock %}
+{% block content %}<h1>Профиль</h1><div class="panel"><table>
+<tr><td>Логин</td><td>{{ g.user.username }}</td></tr><tr><td>Рөлі</td><td>{{ ROLE_NAMES[g.user.role] }}</td></tr>
+{% if g.org %}<tr><td>Ұйым</td><td>{{ g.org.name }} (БСН {{ g.org.bin }})</td></tr><tr><td>Мекенжай</td><td>{{ g.org.district }}, {{ g.org.address }}</td></tr>{% endif %}
+<tr><td>API токен</td><td class="mono">{{ g.user.api_token or '—' }}</td></tr></table>
+<p class="hint">API: <span class="mono">GET /api/v1/lots</span>, <span class="mono">POST /api/v1/lots</span>, <span class="mono">GET /api/v1/recommendations</span>, <span class="mono">GET /api/v1/impact</span> — тақырып: Authorization: Bearer &lt;токен&gt;</p></div>{% endblock %}

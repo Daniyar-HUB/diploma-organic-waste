@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Басты бет{% endblock %}
+{% block content %}
+<h1>Сәлеметсіз бе, {{ g.org.name if g.org else g.user.full_name }}!</h1>
+<p class="sub">{{ ROLE_NAMES[g.user.role] }} · {{ g.org.district if g.org else 'барлық платформа' }}</p>
+{% include "_impact.html" %}
+{% if g.user.role == 'restaurant' %}
+<div class="grid2">
+<div class="panel"><h2>Менің белсенді лоттарым <a class="btn" style="float:right" href="{{ url_for('views.lot_new') }}">+ Жаңа лот</a></h2>
+<table><tr><th>Қалдық</th><th>Салмақ</th><th>Мерзімі</th><th>Өтінім</th><th>Күйі</th></tr>
+{% for l in my_lots %}<tr><td><a href="{{ url_for('views.lot_detail', lot_id=l.id) }}">{{ waste_name(l.waste_type) }}</a></td><td>{{ l.weight_kg|kg }}</td><td class="mono">{{ l.expires_at|dt }}</td><td>{{ l.req }}</td><td><span class="badge b-{{ l.status }}">{{ LOT_STATUS[l.status] }}</span></td></tr>
+{% else %}<tr><td colspan="5">Белсенді лоттар жоқ</td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Ағымдағы тапсырыстар</h2><table><tr><th>№</th><th>Фермер</th><th>Қалдық</th><th>Күйі</th></tr>
+{% for o in pending %}<tr><td>{{ o.id }}</td><td>{{ o.farm_name }}</td><td>{{ waste_name(o.waste_type) }}</td><td><span class="badge b-{{ o.status }}">{{ STATUS_NAMES[o.status] }}</span></td></tr>
+{% else %}<tr><td colspan="4">Жоқ</td></tr>{% endfor %}</table><p><a href="{{ url_for('views.orders_page') }}">Барлық тапсырыстар →</a></p></div>
+</div>
+{% elif g.user.role == 'farmer' %}
+<div class="panel"><h2>Сізге ұсынылатын лоттар (сәйкестендіру алгоритмі)</h2>
+<p class="sub">Апталық қуат: {{ load|round|int }} / {{ g.org.capacity_kg_week|round|int }} кг пайдаланылды · радиус {{ g.org.radius_km|round|int }} км</p>
+<table><tr><th>Ұпай</th><th>Қалдық</th><th>Кәсіпорын</th><th>Салмақ</th><th>Қашықтық</th><th>Мерзімі</th><th>Бағыт</th></tr>
+{% for r in recs %}<tr><td class="score">{{ (r.score*100)|round|int }}</td><td><a href="{{ url_for('views.lot_detail', lot_id=r.lot.id) }}">{{ waste_name(r.lot.waste_type) }}</a></td>
+<td>{{ r.lot.rest_name }}</td><td>{{ r.lot.weight_kg|kg }}</td><td>{{ r.distance_km }} км</td><td class="mono">{{ r.lot.expires_at|dt }}</td><td>{% for u in r.uses %}<span class="tag">{{ USES[u] }}</span>{% endfor %}</td></tr>
+{% else %}<tr><td colspan="7">Қазір сәйкес лоттар жоқ</td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Менің тапсырыстарым</h2><table><tr><th>№</th><th>Кәсіпорын</th><th>Қалдық</th><th>Алып кету</th><th>Күйі</th></tr>
+{% for o in pending %}<tr><td>{{ o.id }}</td><td>{{ o.rest_name }}</td><td>{{ waste_name(o.waste_type) }}</td><td class="mono">{{ o.pickup_time|dt or '—' }}</td><td><span class="badge b-{{ o.status }}">{{ STATUS_NAMES[o.status] }}</span></td></tr>
+{% else %}<tr><td colspan="5">Жоқ</td></tr>{% endfor %}</table></div>
+{% else %}
+<div class="cards"><div class="card"><div class="n">{{ counts.rest }}</div><div class="l">Кәсіпорындар</div></div><div class="card"><div class="n">{{ counts.farm }}</div><div class="l">Фермерлер</div></div>
+<div class="card"><div class="n">{{ counts.open }}</div><div class="l">Ашық лоттар</div></div><div class="card"><div class="n">{{ counts.active }}</div><div class="l">Белсенді тапсырыстар</div></div></div>
+<div class="panel"><h2>Соңғы оқиғалар</h2><table><tr><th>Уақыт</th><th>Кім</th><th>Әрекет</th><th>Толығырақ</th></tr>
+{% for r in recent %}<tr><td class="mono">{{ r.ts|dt }}</td><td>{{ r.actor }}</td><td><span class="badge">{{ r.action }}</span></td><td>{{ r.details }}</td></tr>{% endfor %}</table></div>
+{% endif %}
+{% endblock %}

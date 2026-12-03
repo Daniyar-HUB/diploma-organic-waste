@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Тапсырыстар{% endblock %}
+{% block content %}
+<h1>Тапсырыстар</h1><p class="sub">Өтінім → Келісілді → Алып кетілді → Аяқталды</p>
+<div class="panel"><table><tr><th>№</th><th>Қалдық</th><th>Кәсіпорын</th><th>Фермер</th><th>Бағыт</th><th>Салмақ</th><th>Алып кету</th><th>Күйі</th><th>Әрекет</th></tr>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td><a href="{{ url_for('views.lot_detail', lot_id=o.lot_id) }}">{{ waste_name(o.waste_type) }}</a></td><td>{{ o.rest_name }}</td><td>{{ o.farm_name }}</td><td>{{ USES[o.use_type] }}</td>
+<td>{{ (o.actual_kg or o.weight_kg)|kg }}</td><td class="mono">{{ o.pickup_time|dt or '—' }}</td><td><span class="badge b-{{ o.status }}">{{ STATUS_NAMES[o.status] }}</span></td><td>
+{% set mine_rest = g.org and g.org.id == o.rest_id %}{% set mine_farm = g.org and g.org.id == o.farm_id %}
+{% if o.status=='requested' and mine_rest %}
+<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="order_id" value="{{ o.id }}"><input type="datetime-local" name="pickup_time" required><button class="btn" name="action" value="accept">Келісу</button><button class="btn gray" name="action" value="reject" formnovalidate>Бас тарту</button></form>
+{% elif o.status=='accepted' and mine_farm %}
+<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="order_id" value="{{ o.id }}"><button class="btn" name="action" value="pickup">Алып кеттім</button><button class="btn gray" name="action" value="cancel">Бас тарту</button></form>
+{% elif o.status=='requested' and mine_farm %}
+<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="order_id" value="{{ o.id }}"><button class="btn gray" name="action" value="cancel">Кері алу</button></form>
+{% elif o.status=='picked_up' and mine_rest %}
+<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="order_id" value="{{ o.id }}"><input name="actual_kg" type="number" step="0.1" placeholder="нақты кг" style="width:90px" required><button class="btn" name="action" value="complete">Растау</button></form>
+{% elif o.status=='completed' and (mine_rest or mine_farm) and not o.reviewed %}
+<form method="post" class="inline" action="{{ url_for('views.review', order_id=o.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><select name="rating">{% for i in [5,4,3,2,1] %}<option>{{ i }}</option>{% endfor %}</select><button class="btn gray">Бағалау</button></form>
+{% endif %}</td></tr>
+{% else %}<tr><td colspan="9">Тапсырыстар жоқ</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+digraph G { rankdir=TB; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.35]; node[fontname="DejaVu Sans" fontsize=10 shape=record style=filled fillcolor="#eef5f0"]; edge[fontname="DejaVu Sans" fontsize=9 arrowhead=vee color="#4a5568"];
+init[label="{app/__init__.py|create_app()}"]; db[label="{db.py|get_db() · query() · execute()\laudit() · notify() · seed_demo_data()\l}"]; auth[label="{auth.py|login · register · logout\llogin_required · roles_required · CSRF\l}"];
+views[label="{views.py|dashboard · lots · lot_new · lot_detail\lorders_page · review · organizations\lmap_page · analytics · rules_page\l}"]; api[label="{api.py|token_required\llots · create_lot · recommendations · impact\l}"];
+match[label="{matching.py|haversine_km() · urgency()\lfarm_load_kg() · score_pair()\lrecommend_farms() · recommend_lots()\l}" fillcolor="#e3f4ea"]; ord[label="{orders.py|TRANSITIONS\lcreate_request() · transition()\limpact() · expire_lots()\l}"];
+rules[label="{rules.py|WASTE_TYPES · USES · FARM_KINDS\lcompatible_uses() · is_compatible()\l}" fillcolor="#fdf3e1"];
+init->db; init->auth; init->views; init->api; views->match; views->ord; api->match; api->ord; ord->match; ord->rules; match->rules; auth->rules; {views api ord match} -> db;
+}

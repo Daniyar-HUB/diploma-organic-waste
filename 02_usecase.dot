@@ -1,0 +1,9 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.22 ranksep=1.1]; node[fontname="DejaVu Sans" fontsize=11]; edge[color="#4a5568" arrowhead=none];
+node[shape=box style="rounded,filled" fillcolor="#f3faf5" color="#2f855a"]; R[label="👤 Тамақтану\nкәсіпорны"]; F[label="👤 Фермер\nқожалығы"]; A[label="👤 Әкімші"];
+subgraph cluster_s { label="AgroCycle платформасы"; style=rounded; color="#4a5568"; node[shape=ellipse style=filled fillcolor="#eef5f0" color="#4a5568"];
+u1[label="Тіркелу және кіру"]; u2[label="Қалдық лотын жариялау"]; u3[label="Ұсынылған фермерлерді қарау"]; u4[label="Өтінімді қабылдау/қабылдамау"]; u5[label="Нақты салмақты растау"];
+u6[label="Ұсынылған лоттарды қарау"]; u7[label="Өтінім беру"]; u8[label="Алып кетуді белгілеу"]; u9[label="Серіктесті бағалау"]; u10[label="Экологиялық әсерді қарау"];
+u11[label="Карта және серіктестер"]; u12[label="Аудит журналын қарау"]; u13[label="Санитарлық ережені тексеру"]; }
+R->u1; R->u2; R->u3; R->u4; R->u5; R->u9; R->u10; R->u11; F->u1; F->u6; F->u7; F->u8; F->u9; F->u10; F->u11; A->u1; A->u10; A->u12; A->u11;
+u7->u13[style=dashed arrowhead=vee label="«include»" fontsize=9]; u2->u3[style=dashed arrowhead=vee label="«include»" fontsize=9];
+}

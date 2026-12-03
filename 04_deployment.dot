@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.6]; node[fontname="DejaVu Sans" fontsize=11 shape=box3d style=filled fillcolor="#eef5f0"]; edge[fontname="DejaVu Sans" fontsize=9];
+subgraph cluster_s { label="Сервер (бұлт / VPS)"; style=rounded; nginx[label="Nginx\nHTTPS (TLS)"]; app[label="Python 3.11\nFlask + Gunicorn\nAgroCycle"]; db[label="SQLite → PostgreSQL" shape=cylinder]; nginx->app; app->db; }
+pc[label="Кәсіпорын менеджері\nбраузер (ПК)"]; ph[label="Фермер\nсмартфон браузері"]; mob[label="Мобильді қосымша\n(болашақта)"];
+pc->nginx[label="HTTPS"]; ph->nginx[label="HTTPS"]; mob->nginx[label="REST API"];
+}

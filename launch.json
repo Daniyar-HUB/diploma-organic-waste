@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "▶ Сайтты іске қосу (run.py)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/run.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "🧪 Тесттер (pytest)", "type": "debugpy", "request": "launch", "module": "pytest",
+      "args": ["-v"], "cwd": "${workspaceFolder}", "console": "integratedTerminal" }
+  ]
+}

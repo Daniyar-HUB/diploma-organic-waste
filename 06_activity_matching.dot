@@ -1,0 +1,8 @@
+digraph G { graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.3 ranksep=0.32]; node[fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#eef5f0"]; edge[fontname="DejaVu Sans" fontsize=9];
+s[shape=circle label="" width=0.25 fillcolor=black]; a1[label="Кәсіпорын лот жариялайды\n(түрі, салмағы, мерзімі)"]; a2[label="Әр фермер қожалығы үшін:"];
+d1[shape=diamond label="Қалдық түрін\nқабылдай ма?" fillcolor="#f3faf5"]; d2[shape=diamond label="Санитарлық ереже\nрұқсат ете ме?" fillcolor="#f3faf5"]; a3[label="Қашықтықты есептеу\n(Хаверсин формуласы)"];
+d3[shape=diamond label="d ≤ радиус?" fillcolor="#f3faf5"]; a4[label="Апталық бос қуатты есептеу"]; d4[shape=diamond label="Бос қуат > 0?" fillcolor="#f3faf5"];
+a5[label="score = 0.45·S_dist + 0.25·S_cap\n+ 0.20·S_urg + 0.10·S_rate" fillcolor="#e3f4ea"]; x[label="Фермер тізімнен шығарылады" fillcolor="#fde8e8"];
+a6[label="Ұпай бойынша сұрыптау"]; a7[label="ТОП-3 фермерге хабарлама жіберу"]; e[shape=doublecircle label="" width=0.2 fillcolor=black];
+s->a1->a2->d1; d1->d2[label="иә"]; d1->x[label="жоқ"]; d2->a3[label="иә"]; d2->x[label="жоқ"]; a3->d3; d3->a4[label="иә"]; d3->x[label="жоқ"]; a4->d4; d4->a5[label="иә"]; d4->x[label="жоқ"]; a5->a6; x->a6; a6->a7->e;
+}

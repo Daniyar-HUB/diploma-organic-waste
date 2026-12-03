@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Жаңа лот{% endblock %}
+{% block content %}
+<h1>Қалдық лотын жариялау</h1><p class="sub">Жарияланған соң жүйе ең сәйкес фермерлерді автоматты түрде табады және оларға хабарлама жібереді</p>
+<form method="post" class="panel"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<div class="row"><label>Қалдық түрі<select name="waste_type">{% for k,v in WASTE.items() %}<option value="{{ k }}">{{ v[0] }}</option>{% endfor %}</select></label>
+<label>Салмағы, кг<input name="weight_kg" type="number" step="0.1" required style="width:120px"></label>
+<label>Бағасы, ₸/кг (0 = тегін)<input name="price_per_kg" type="number" value="0" style="width:120px"></label>
+<label>Қанша сағатқа дейін<input name="hours" type="number" placeholder="ереже бойынша" style="width:140px"></label></div><br>
+<label>Сипаттамасы (қаптамасы, сақталу жағдайы)<textarea name="description" rows="3"></textarea></label><br><br>
+<button class="btn">Жариялау</button></form>
+<div class="panel"><h2>Сақталу мерзімінің шегі</h2><table><tr><th>Қалдық</th><th>Ең ұзақ мерзімі</th><th>Ескертпе</th></tr>
+{% for k,v in WASTE.items() %}<tr><td>{{ v[0] }}</td><td>{{ v[2] }} сағ</td><td>{{ v[3] }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

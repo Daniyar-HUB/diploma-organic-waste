@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ o.name }}{% endblock %}
+{% block content %}
+<h1>{{ o.name }}</h1><p class="sub">{{ 'Фермер қожалығы · ' ~ FARM_KINDS[o.farm_kind][0] if o.kind=='farm' else 'Тамақтану кәсіпорны · ' ~ (o.cuisine or '') }} · {{ o.district }}, {{ o.address }} · {{ o.phone }} · рейтинг {{ rating or '—' }}</p>
+{% include "_impact.html" %}
+{% if o.kind=='farm' %}<div class="panel"><h2>Қабылдау шарттары</h2><p>Қабылдайтын қалдықтар: {% for t in o.accepted_types.split(',') %}<span class="tag">{{ waste_name(t) }}</span>{% endfor %}</p>
+<p>Апталық қуат: {{ o.capacity_kg_week|kg }} (соңғы 7 күнде {{ load|round|int }} кг) · жеткізу радиусы {{ o.radius_km|round|int }} км</p></div>{% endif %}
+<div class="panel"><h2>Пікірлер</h2><table><tr><th>Кімнен</th><th>Баға</th><th>Күні</th></tr>{% for r in reviews %}<tr><td>{{ r.from_name }}</td><td>{{ '★' * r.rating }}</td><td class="mono">{{ r.created_at|dt }}</td></tr>{% else %}<tr><td colspan="3">Пікір жоқ</td></tr>{% endfor %}</table></div>
+{% endblock %}

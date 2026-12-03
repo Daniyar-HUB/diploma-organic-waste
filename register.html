@@ -1,0 +1,18 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><title>Тіркелу — AgroCycle</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body style="padding:30px;max-width:900px;margin:auto">
+<h1>Ұйымды тіркеу</h1><p class="sub">Тамақтану кәсіпорны немесе фермер қожалығы ретінде тіркеліңіз · <a href="{{ url_for('auth.login') }}">Кіру</a></p>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+<form method="post" class="panel">
+<div class="row"><label>Ұйым түрі<select name="kind"><option value="restaurant">Тамақтану кәсіпорны</option><option value="farm" {{ 'selected' if form.get('kind')=='farm' }}>Фермер қожалығы</option></select></label>
+<label>Атауы<input name="name" required value="{{ form.get('name','') }}" style="width:280px"></label>
+<label>БСН/ЖСН<input name="bin" required maxlength="12" value="{{ form.get('bin','') }}"></label></div><br>
+<div class="row"><label>Аудан<select name="district">{% for d in districts %}<option {{ 'selected' if form.get('district')==d }}>{{ d }}</option>{% endfor %}</select></label>
+<label>Мекенжай<input name="address" style="width:280px" value="{{ form.get('address','') }}"></label><label>Телефон<input name="phone" value="{{ form.get('phone','') }}"></label></div><br>
+<div class="row"><label>Логин<input name="username" required></label><label>Құпиясөз<input name="password" type="password" required></label><label>Байланыс тұлғасы<input name="full_name"></label></div>
+<h2 style="margin-top:20px">Фермер үшін</h2>
+<div class="row"><label>Шаруашылық түрі<select name="farm_kind">{% for k,v in FARM_KINDS.items() %}<option value="{{ k }}">{{ v[0] }}</option>{% endfor %}</select></label>
+<label>Апталық қуат, кг<input name="capacity" type="number" value="500"></label><label>Жеткізу радиусы, км<input name="radius" type="number" value="30"></label></div>
+<p>Қабылдайтын қалдық түрлері:</p>{% for k,v in WASTE.items() %}<label style="display:inline-block;margin-right:14px"><input type="checkbox" name="accepted" value="{{ k }}"> {{ v[0] }}</label>{% endfor %}
+<h2 style="margin-top:20px">Кәсіпорын үшін</h2><label>Ас үй түрі <input name="cuisine"></label><br><br>
+<button class="btn">Тіркелу</button></form></body></html>

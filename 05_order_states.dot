@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" pad=0.3 nodesep=0.5]; node[fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled"]; edge[fontname="DejaVu Sans" fontsize=9];
+s[shape=circle label="" width=0.2 style=filled fillcolor=black]; rq[label="requested\nӨтінім" fillcolor="#e6f0fb"]; ac[label="accepted\nКелісілді" fillcolor="#fdf3e1"]; pu[label="picked_up\nАлып кетілді" fillcolor="#efe6fb"];
+cm[label="completed\nАяқталды" fillcolor="#e3f4ea"]; rj[label="rejected\nҚабылданбады" fillcolor="#fde8e8"]; cn[label="cancelled\nБас тартылды" fillcolor="#fde8e8"];
+s->rq[label="фермер өтінім береді\n(ереже + скоринг)"]; rq->ac[label="кәсіпорын келіседі\n+ алып кету уақыты"]; rq->rj[label="кәсіпорын бас тартады /\nлот басқаға берілді"]; rq->cn[label="фермер кері алады"];
+ac->pu[label="фермер алып кетті"]; ac->cn[label="фермер бас тартты\n(лот қайта ашылады)"]; pu->cm[label="кәсіпорын нақты\nсалмақты растайды"];
+}

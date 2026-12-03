@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Экологиялық әсер{% endblock %}
+{% block content %}
+<h1>Экологиялық және экономикалық әсер</h1><p class="sub">{{ 'Сіздің ұйымыңыз бойынша' if g.org else 'Бүкіл платформа бойынша' }} · аяқталған мәмілелер негізінде</p>
+{% set impact = imp %}{% include "_impact.html" %}
+<div class="grid2">
+<div class="panel chart"><h2>Қалдық түрлері бойынша</h2>{% set mx = (imp.by_type|map(attribute=1)|max) if imp.by_type else 1 %}
+{% for name, kg in imp.by_type %}<div class="row2"><div class="lbl">{{ name }}</div><div class="track"><i style="width:{{ (100*kg/mx)|round }}%"></i></div><div class="val">{{ kg|kg }}</div></div>{% endfor %}</div>
+<div class="panel chart"><h2>Пайдалану бағыттары бойынша</h2>{% set mx2 = (imp.by_use|map(attribute=1)|max) if imp.by_use else 1 %}
+{% for name, kg in imp.by_use %}<div class="row2"><div class="lbl">{{ name }}</div><div class="track"><i style="width:{{ (100*kg/mx2)|round }}%"></i></div><div class="val">{{ kg|kg }}</div></div>{% endfor %}</div>
+</div>
+<div class="panel"><h2>Айлар бойынша қайта өңделген көлем</h2>{% set mx3 = (imp.by_month|map(attribute=1)|max) if imp.by_month else 1 %}
+<div class="cols">{% for m, kg in imp.by_month %}<div><small>{{ kg|round|int }}</small><i style="height:{{ (160*kg/mx3)|round }}px"></i>{{ m }}</div>{% endfor %}</div></div>
+<p class="hint">CO₂-эквивалент шартты коэффициентпен есептеледі: {{ co2_factor }} кг CO₂e / кг қалдық (баптауда AGROCYCLE_CO2_FACTOR арқылы өзгертіледі). Кәсіпорындардың қалдық сатудан түскен табысы: {{ imp.money }} ₸.</p>
+{% endblock %}

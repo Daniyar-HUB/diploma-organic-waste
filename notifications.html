@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Хабарламалар{% endblock %}
+{% block content %}<h1>Хабарламалар</h1><div class="panel"><table><tr><th>Уақыт</th><th>Хабарлама</th></tr>
+{% for n in rows %}<tr><td class="mono">{{ n.created_at|dt }}</td><td>{% if not n.is_read %}<b>{% endif %}<a href="{{ n.link or '#' }}">{{ n.text }}</a>{% if not n.is_read %}</b>{% endif %}</td></tr>{% else %}<tr><td colspan="2">Хабарлама жоқ</td></tr>{% endfor %}</table></div>{% endblock %}

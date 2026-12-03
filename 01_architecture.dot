@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; graph[fontname="DejaVu Sans" fontsize=12 pad=0.3 nodesep=0.45 ranksep=0.8]; node[fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#eef5f0" color="#4a5568"]; edge[fontname="DejaVu Sans" fontsize=9 color="#4a5568"];
+subgraph cluster_u { label="Пайдаланушылар"; style="rounded,dashed"; color="#a0aec0"; r[label="Тамақтану кәсіпорны\n(кафе, асхана, наубайхана)"]; f[label="Фермер қожалығы\n(мал, құс, компост, биогаз)"]; a[label="Әкімші"]; m[label="Мобильді қосымша /\nсыртқы жүйе"]; }
+subgraph cluster_s { label="AgroCycle сервері (Flask)"; style="rounded,filled"; fillcolor="#f3faf5"; color="#2f855a";
+ web[label="Веб-интерфейс\nJinja2 · RBAC · CSRF"]; api[label="REST API /api/v1\nBearer токен"]; lots[label="Лоттар модулі"]; match[label="Сәйкестендіру алгоритмі\nқашықтық · қуат · шұғылдық · рейтинг", fillcolor="#e3f4ea"];
+ rules[label="Санитарлық ережелер\nматрицасы", fillcolor="#fdf3e1"]; ord[label="Тапсырыстар\n(күйлер машинасы)"]; imp[label="Экологиялық әсер\nжәне аналитика"]; ntf[label="Хабарламалар"]; db[label="SQLite ДҚ", shape=cylinder]; aud[label="Аудит журналы", shape=note]; }
+{r f a} -> web[label="HTTPS"]; m -> api[label="JSON"]; web -> lots; web -> ord; web -> imp; api -> lots; api -> match; lots -> match; match -> rules; ord -> rules; lots -> ntf; ord -> ntf; {lots ord imp match} -> db; {web api} -> aud;
+}

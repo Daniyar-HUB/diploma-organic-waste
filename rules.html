@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Ережелер{% endblock %}
+{% block content %}
+<h1>Ветеринарлық-санитарлық ережелер матрицасы</h1><p class="sub">Жүйе әр өтінімді осы кесте бойынша тексереді: рұқсат етілмеген бағытқа өтінім берілмейді</p>
+<div class="panel"><table><tr><th>Қалдық түрі</th>{% for k,v in USES.items() %}<th>{{ v }}</th>{% endfor %}<th>Мерзімі</th><th>Ескертпе</th></tr>
+{% for k,v in WASTE.items() %}<tr><td><b>{{ v[0] }}</b></td>{% for u in USES %}<td style="text-align:center">{{ '✅' if u in v[1] else '⛔' }}</td>{% endfor %}<td>{{ v[2] }} сағ</td><td>{{ v[3] }}</td></tr>{% endfor %}</table></div>
+<div class="panel"><h2>Шаруашылық түрлері</h2><table><tr><th>Түрі</th><th>Пайдалану бағыты</th></tr>{% for k,v in FARM_KINDS.items() %}<tr><td>{{ v[0] }}</td><td>{% for u in v[1]|sort %}<span class="tag">{{ USES[u] }}</span>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

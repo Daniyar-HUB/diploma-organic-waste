@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Серіктестер{% endblock %}
+{% block content %}
+<h1>Серіктестер</h1><p class="sub"><a href="?kind=farm">Фермер қожалықтары</a> · <a href="?kind=restaurant">Тамақтану кәсіпорындары</a></p>
+<div class="panel"><table><tr><th>Атауы</th><th>Аудан</th>{% if kind=='farm' %}<th>Түрі</th><th>Қабылдайды</th><th>Қуат/апта</th><th>Радиус</th>{% else %}<th>Ас үй</th>{% endif %}<th>Рейтинг</th></tr>
+{% for o in orgs %}<tr><td><a href="{{ url_for('views.org_detail', org_id=o.id) }}">{{ o.name }}</a></td><td>{{ o.district }}</td>
+{% if kind=='farm' %}<td>{{ FARM_KINDS[o.farm_kind][0] }}</td><td>{% for t in (o.accepted_types or '').split(',') if t %}<span class="tag">{{ waste_name(t) }}</span>{% endfor %}</td><td>{{ o.capacity_kg_week|kg }}</td><td>{{ o.radius_km|round|int }} км</td>
+{% else %}<td>{{ o.cuisine }}</td>{% endif %}<td>{{ '★ %.1f'|format(o.rating) if o.rating else '—' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}
